@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { csvCell, scoreLead, buildOutreachTemplates } from '../src/pipeline.mjs';
+import { parseCliArgs } from '../bin/cli.mjs';
+import { handleMcpMessage } from '../src/mcp.mjs';
+
+test('scoreLead scores high-intent automation builders accurately', () => {
+  const { score, matchedSignals } = scoreLead({
+    username: 'n8n_agency_dev',
+    fullName: 'Alex | AI Automation Agency',
+    biography: 'Building Python scrapers & n8n agents. hello@alexdev.io',
+    followers: 4200,
+    publicEmail: 'hello@alexdev.io',
+    externalUrl: 'https://alexdev.io',
+    isBusiness: true,
+  });
+  assert.equal(score, 10);
+  assert.ok(matchedSignals.includes('builder/automation keywords'));
+  assert.ok(matchedSignals.includes('agency/founder role'));
+});
+
+test('csvCell escapes commas, quotes, and newlines per RFC 4180', () => {
+  assert.equal(csvCell('hello, "world"\nline2'), '"hello, ""world"" line2"');
+});
+
+test('parseCliArgs parses --mcp, --queries, and --max-calls', () => {
+  const opts = parseCliArgs(['--mcp', '--queries', 'apify,n8n', '--max-calls', '40']);
+  assert.equal(opts.mcp, true);
+  assert.deepEqual(opts.queries, ['apify', 'n8n']);
+  assert.equal(opts.maxCalls, 40);
+});
+
+test('MCP server handles initialize and tools/list', async () => {
+  const initRes = await handleMcpMessage({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+  assert.equal(initRes.result.serverInfo.name, 'skyroute-instagram-lead-generator');
+
+  const listRes = await handleMcpMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  assert.equal(listRes.result.tools[0].name, 'discover_instagram_leads');
+});
+
+test('buildOutreachTemplates includes 200 free calls offer', () => {
+  const { dm } = buildOutreachTemplates({ username: 'dev_test', fullName: 'Sam', matchedSignals: [] });
+  assert.ok(dm.includes('200 free HTTP 200 calls'));
+});

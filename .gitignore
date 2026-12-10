@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.csv
+lead_report.md
+.env
+.env.*
+.DS_Store

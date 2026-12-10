@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.skyrouteapi/instagram-lead-generator",
+  "title": "Sky Route Instagram Lead Generator MCP",
+  "description": "CLI and stdio MCP server that discovers, enriches, and scores B2B Instagram leads from niche searches, hashtags, and post commenters using Sky Route API.",
+  "version": "1.0.0",
+  "websiteUrl": "https://skyrouteapi.com/solutions/instagram-lead-generation-api",
+  "repository": {
+    "url": "https://github.com/makashtekar/skyroute-instagram-lead-generator",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "skyroute-instagram-lead-generator",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SKY_ROUTE_API_KEY",
+          "description": "Your Sky Route API key (get 200 free HTTP 200 calls at https://skyrouteapi.com/register)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
