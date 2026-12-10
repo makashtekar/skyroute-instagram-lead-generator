@@ -27,7 +27,7 @@ export function parseCliArgs(argv) {
     queries: null,
     hashtags: null,
     maxCalls: 55,
-    concurrency: 3,
+    concurrency: 2,
     outDir: './out',
     apiKey: '',
     mcp: false,

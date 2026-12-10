@@ -123,7 +123,7 @@ export async function runLeadPipeline(options = {}) {
   const queries = options.queries?.length ? options.queries : ['apify', 'rapidapi', 'n8n automation', 'web scraping'];
   const hashtags = options.hashtags?.length ? options.hashtags : ['webscraping', 'aiagents', 'automation'];
   const maxCalls = Number(options.maxCalls || 55);
-  const concurrency = Math.max(1, Math.min(5, Number(options.concurrency || 3)));
+  const concurrency = Math.max(1, Math.min(5, Number(options.concurrency || 2)));
   const outDir = options.outDir || '';
   const log = options.onProgress || (() => {});
 
@@ -139,6 +139,7 @@ export async function runLeadPipeline(options = {}) {
       try {
         const res = await fetch(url, {
           headers: { 'X-API-Key': apiKey, 'Accept': 'application/json' },
+          signal: AbortSignal.timeout(20000),
         });
         if (res.status === 503 || res.status === 429) {
           stats.retries++;
