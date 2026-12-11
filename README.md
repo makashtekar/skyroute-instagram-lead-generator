@@ -28,7 +28,10 @@ Run directly from GitHub or npm:
 ```bash
 export SKY_ROUTE_API_KEY="your_api_key_here"
 
-# Run directly from GitHub:
+# Interactive mode (press Enter to keep defaults, or type your own niche):
+npx github:makashtekar/skyroute-instagram-lead-generator -i
+
+# Or pass flags directly:
 npx github:makashtekar/skyroute-instagram-lead-generator \
   --queries "apify,rapidapi,n8n automation,web scraping" \
   --hashtags "webscraping,aiagents,automation" \

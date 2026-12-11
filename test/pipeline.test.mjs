@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Readable, PassThrough } from 'node:stream';
 import { csvCell, scoreLead, buildOutreachTemplates } from '../src/pipeline.mjs';
-import { parseCliArgs } from '../bin/cli.mjs';
+import { parseCliArgs, promptInteractiveOptions, DEFAULT_QUERIES, DEFAULT_HASHTAGS } from '../bin/cli.mjs';
 import { handleMcpMessage } from '../src/mcp.mjs';
 
 test('scoreLead scores high-intent automation builders accurately', () => {
@@ -23,11 +24,24 @@ test('csvCell escapes commas, quotes, and newlines per RFC 4180', () => {
   assert.equal(csvCell('hello, "world"\nline2'), '"hello, ""world"" line2"');
 });
 
-test('parseCliArgs parses --mcp, --queries, and --max-calls', () => {
-  const opts = parseCliArgs(['--mcp', '--queries', 'apify,n8n', '--max-calls', '40']);
+test('parseCliArgs parses -i, --mcp, --queries, and --max-calls', () => {
+  const opts = parseCliArgs(['-i', '--mcp', '--queries', 'apify,n8n', '--max-calls', '40']);
+  assert.equal(opts.interactive, true);
   assert.equal(opts.mcp, true);
   assert.deepEqual(opts.queries, ['apify', 'n8n']);
   assert.equal(opts.maxCalls, 40);
+});
+
+test('promptInteractiveOptions keeps defaults on Enter and overrides on input', async () => {
+  const input = Readable.from(['\n', 'fitness,yoga\n', '30\n', '\n', './custom-out\n']);
+  const output = new PassThrough();
+  const base = parseCliArgs(['--key', 'sra_live_test']);
+  const res = await promptInteractiveOptions(base, { input, output });
+  assert.deepEqual(res.queries, DEFAULT_QUERIES);
+  assert.deepEqual(res.hashtags, ['fitness', 'yoga']);
+  assert.equal(res.maxCalls, 30);
+  assert.equal(res.concurrency, 2);
+  assert.equal(res.outDir, './custom-out');
 });
 
 test('MCP server handles initialize and tools/list', async () => {

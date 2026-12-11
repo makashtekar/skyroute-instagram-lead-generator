@@ -1,6 +1,6 @@
 {
   "name": "skyroute-instagram-lead-generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "CLI & MCP server for discovering, enriching, and scoring B2B Instagram leads using Sky Route API — no Instagram login or proxies required.",
   "type": "module",
   "main": "./src/pipeline.mjs",
@@ -8,7 +8,7 @@
     ".": "./src/pipeline.mjs"
   },
   "bin": {
-    "skyroute-instagram-lead-generator": "./bin/cli.mjs"
+    "skyroute-instagram-lead-generator": "bin/cli.mjs"
   },
   "files": [
     "bin/",
