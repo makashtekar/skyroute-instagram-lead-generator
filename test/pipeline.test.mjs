@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Readable, PassThrough } from 'node:stream';
+import { PassThrough } from 'node:stream';
 import { csvCell, scoreLead, buildOutreachTemplates } from '../src/pipeline.mjs';
 import { parseCliArgs, promptInteractiveOptions, DEFAULT_QUERIES, DEFAULT_HASHTAGS } from '../bin/cli.mjs';
 import { handleMcpMessage } from '../src/mcp.mjs';
@@ -33,10 +33,16 @@ test('parseCliArgs parses -i, --mcp, --queries, and --max-calls', () => {
 });
 
 test('promptInteractiveOptions keeps defaults on Enter and overrides on input', async () => {
-  const input = Readable.from(['\n', 'fitness,yoga\n', '30\n', '\n', './custom-out\n']);
+  const input = new PassThrough();
   const output = new PassThrough();
   const base = parseCliArgs(['--key', 'sra_live_test']);
-  const res = await promptInteractiveOptions(base, { input, output });
+  const promise = promptInteractiveOptions(base, { input, output });
+  for (const line of ['\n', 'fitness,yoga\n', '30\n', '\n', './custom-out\n']) {
+    await new Promise((r) => setTimeout(r, 5));
+    input.write(line);
+  }
+  input.end();
+  const res = await promise;
   assert.deepEqual(res.queries, DEFAULT_QUERIES);
   assert.deepEqual(res.hashtags, ['fitness', 'yoga']);
   assert.equal(res.maxCalls, 30);
