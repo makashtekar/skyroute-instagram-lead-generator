@@ -3,6 +3,7 @@
 [![MCP Ready](https://img.shields.io/badge/MCP-Stdio%20Server-38bdf8)](https://skyrouteapi.com/mcp)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-10b981)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1)](./LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/makashtekar/skyroute-instagram-lead-generator)](https://m8ven.ai/mcp/makashtekar/skyroute-instagram-lead-generator?s=readme)
 
 Discover, enrich, and score B2B Instagram leads from niche search queries, hashtags, and post commenters using your own **[Sky Route API](https://skyrouteapi.com)** key — **no Instagram login, cookies, or proxy setup required**.
 
